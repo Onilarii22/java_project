@@ -8,7 +8,7 @@ public class Graph {
         adjacencyMatrix = new int[vertice.length][vertice.length];
     }
 
-    private int findIndex(char name) {
+    private int findIndex(String name) {
         for (int i = 0; i < vertice.length; i++) {
             if (vertice[i].getName() == name) {
                 return i;
@@ -17,7 +17,7 @@ public class Graph {
         return -1;
     }
 
-    public void addEdge(char source, char destination) {
+    public void addEdge(String source, String destination) {
         int sourceIndex = findIndex(source);
         int destinationIndex = findIndex(destination);
 
@@ -26,8 +26,8 @@ public class Graph {
     }
 
     public boolean hasEdge(Person source, Person destination) {
-    int sourceIndex = findIndex(source.getName());
-    int destinationIndex = findIndex(destination.getName());
+        int sourceIndex = findIndex(source.getName());
+        int destinationIndex = findIndex(destination.getName());
 
         return adjacencyMatrix[sourceIndex][destinationIndex] == 1;
     }

@@ -1,15 +1,15 @@
 public class Room {
 
-    private int number;
+    private String roomName;
     private boolean state;
 
-    public Room(int number) {
-        this.number = number;
+    public Room(String roomName) {
+        this.roomName = roomName;
         this.state = false;
     }
 
-    public int getNumber() {
-        return number;
+    public String getName() {
+        return roomName;
     }
 
     public boolean isOccupied() {
