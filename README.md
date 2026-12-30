@@ -65,7 +65,7 @@ Les fonctionnalités suivantes ont été réalisées :
 
 L'algorithme de recherche locale ne garantit pas de trouver une attribution optimale. Comme il accepte uniquement les échanges qui diminuent le nombre de personnes jalouses, il peut s'arrêter sur un minimum local.
 
-Par ailleurs, même si plusieurs recherches sont effectuées avec des configurations de départ différentes, cela ne garantit pas que toutes les solutions possibles seront explorées.
+Aussi, même si plusieurs recherches sont effectuées avec des configurations de départ différentes, cela ne garantit pas que toutes les solutions possibles seront explorées.
 
 L'algorithme cherche uniquement à minimiser le nombre de personnes jalouses. Il ne cherche pas à départager les solutions ayant le même nombre de personnes jalouses selon d'autres critères, comme la satisfaction globale des préférences.
 
