@@ -1,9 +1,22 @@
+package app;
+
 import java.util.Scanner;
+
+import graph.Graph;
+import io.InputFileValidator;
+import models.Person;
+import models.Room;
+import solver.Solver;
 
 public class AppWithFile {
 
     static Scanner scanner = new Scanner(System.in);
 
+    /*
+     * Démarre l'application avec un fichier d'entrée.
+     *
+     * @param filePath Le chemin du fichier d'entrée.
+     */
     public void start(String filePath) {
 
         InputFileValidator file = new InputFileValidator(filePath);
@@ -58,10 +71,18 @@ public class AppWithFile {
 
             } catch (NumberFormatException e) {
                 System.out.println("Veuillez entrer un nombre valide.");
+                continue;
             }
         }
     }
 
+    /*
+     * Attribue les chambres aux personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param rooms Le tableau de chambres.
+     */
     private void assignRooms(Person[] persons, Room[] rooms) {
         for (Room currentRoom : rooms) {
             currentRoom.setOccupied(false);
@@ -81,7 +102,11 @@ public class AppWithFile {
         }
     }
 
-    // Affiche les personnes et la chambre qui leur est assignée
+    /*
+     * Affiche les personnes et la chambre qui leur est assignée.
+     *
+     * @param persons Le tableau de personnes.
+     */
     private void printAssignments(Person[] persons) {
         System.out.println("\n--- Attribution des chambres ---");
 
@@ -94,6 +119,15 @@ public class AppWithFile {
         }
     }
 
+    /*
+     * Renvoie le rang de la chambre dans les préférences de la personne.
+     *
+     * @param person La personne.
+     * 
+     * @param room La chambre.
+     * 
+     * @return Le rang de la chambre dans les préférences de la personne.
+     */
     private int getPreferenceRank(Person person, Room room) {
         Room[] preferences = person.getPreferences();
 
@@ -106,8 +140,17 @@ public class AppWithFile {
         return preferences.length;
     }
 
-    // true si la personne i préfère la chambre d'au moins une personne qu'elle
-    // n'aime pas.
+    /*
+     * Vérifie si une personne est jalouse.
+     *
+     * @param i L'indice de la personne dans le tableau.
+     * 
+     * @param persons Le tableau de personnes.
+     * 
+     * @param g Le graphe des relations.
+     * 
+     * @return true si la personne est jalouse, false sinon.
+     */
     private boolean isJealous(int i, Person[] persons, Graph g) {
         if (persons[i].getAssignedRoom() == null) {
             return false;
@@ -129,7 +172,15 @@ public class AppWithFile {
         return false;
     }
 
-    // Compte les personnes jalouses, chacune une seule fois.
+    /*
+     * Compte les personnes jalouses, chacune une seule fois.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param g Le graphe des relations.
+     * 
+     * @return Le nombre de personnes jalouses.
+     */
     private int countJealousPeople(Person[] persons, Graph g) {
         int count = 0;
         for (int i = 0; i < persons.length; i++) {

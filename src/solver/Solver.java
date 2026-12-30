@@ -1,6 +1,12 @@
+package solver;
+
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Random;
+
+import graph.Graph;
+import models.Person;
+import models.Room;
 
 /** Recherche locale avec calcul incrémental et redémarrages aléatoires. */
 public final class Solver {
@@ -40,6 +46,23 @@ public final class Solver {
      * @return nombre de personnes jalouses dans la meilleure affectation
      */
     public static int solve(Person[] persons, Graph graph) {
+        if (graph == null) {
+            throw new IllegalArgumentException("Le graphe ne peut pas être null.");
+        }
+
+        for (Person person : persons) {
+            if (person.getAssignedRoom() == null) {
+                throw new IllegalArgumentException(
+                        "Toutes les personnes doivent avoir une chambre attribuée.");
+            }
+
+            if (person.getPreferences() == null
+                    || person.getPreferences().length != persons.length) {
+                throw new IllegalArgumentException(
+                        "Chaque personne doit avoir une liste complète de préférences.");
+            }
+        }
+
         if (persons.length == 0)
             return 0;
         Solver s = new Solver(persons, graph);
@@ -56,6 +79,8 @@ public final class Solver {
         }
         for (int i = 0; i < s.n; i++)
             persons[i].setAssignedRoom(s.rooms[best[i]]);
+
+        s.updateRoomOccupancy(persons);
         return bestCost;
     }
 
@@ -146,5 +171,20 @@ public final class Solver {
     private void shuffle() {
         for (int i = n - 1; i > 0; i--)
             swap(i, random.nextInt(i + 1));
+    }
+
+    /* Mets à jour l'occupation des chambres. */
+    private void updateRoomOccupancy(Person[] persons) {
+        for (Room room : rooms) {
+            room.setOccupied(false);
+        }
+
+        for (Person person : persons) {
+            Room assignedRoom = person.getAssignedRoom();
+
+            if (assignedRoom != null) {
+                assignedRoom.setOccupied(true);
+            }
+        }
     }
 }

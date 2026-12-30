@@ -1,5 +1,11 @@
+package io;
+
 import java.io.*;
 import java.util.ArrayList;
+
+import graph.Graph;
+import models.Person;
+import models.Room;
 
 public class InputFileValidator {
 
@@ -10,6 +16,9 @@ public class InputFileValidator {
 
     private Graph graph;
 
+    /*
+     * Énumération des phases du fichier d'entrée.
+     */
     private enum Phase {
         PERSON,
         ROOM,
@@ -17,10 +26,20 @@ public class InputFileValidator {
         PREFERENCE
     }
 
+    /*
+     * Constructeur de la classe InputFileValidator.
+     *
+     * @param filePath Le chemin du fichier d'entrée.
+     */
     public InputFileValidator(String filePath) {
         this.filePath = filePath;
     }
 
+    /*
+     * Valide le fichier d'entrée.
+     *
+     * @return true si le fichier est valide, false sinon.
+     */
     public boolean validate() {
         persons.clear();
         rooms.clear();
@@ -94,6 +113,13 @@ public class InputFileValidator {
 
     }
 
+    /*
+     * Identifie la phase de la ligne.
+     *
+     * @param line La ligne à identifier.
+     * 
+     * @return La phase de la ligne.
+     */
     private Phase identifyPhase(String line) {
 
         if (line.matches(
@@ -123,6 +149,15 @@ public class InputFileValidator {
         return null;
     }
 
+    /*
+     * Traite une ligne selon sa phase.
+     *
+     * @param line La ligne à traiter.
+     * 
+     * @param phase La phase de la ligne.
+     * 
+     * @return true si la ligne est traitée avec succès, false sinon.
+     */
     private boolean processLine(String line, Phase phase) {
 
         // Retirer le point final
@@ -166,6 +201,13 @@ public class InputFileValidator {
         }
     }
 
+    /*
+     * Trouve une personne par son nom.
+     *
+     * @param person Le nom de la personne.
+     * 
+     * @return La personne si elle existe, null sinon.
+     */
     private Person findPerson(String person) {
         for (Person p : persons) {
             if (p.getName().equals(person)) {
@@ -175,6 +217,13 @@ public class InputFileValidator {
         return null;
     }
 
+    /*
+     * Traite une ligne pour créer une personne.
+     *
+     * @param infos Les informations sur la personne.
+     * 
+     * @return true si la personne est créée avec succès, false sinon.
+     */
     private boolean processPerson(String[] infos) {
 
         // Vérifier qu'on a que le nom de la personne comme information
@@ -206,6 +255,13 @@ public class InputFileValidator {
         return true;
     }
 
+    /*
+     * Trouve une chambre par son nom.
+     *
+     * @param room Le nom de la chambre.
+     * 
+     * @return La chambre si elle existe, null sinon.
+     */
     private Room findRoom(String room) {
         for (Room r : rooms) {
             if (r.getName().equals(room)) {
@@ -215,6 +271,15 @@ public class InputFileValidator {
         return null;
     }
 
+    /*
+     * Trouve une chambre par son nom dans un tableau de chambres.
+     *
+     * @param room Le nom de la chambre.
+     * 
+     * @param rooms Le tableau de chambres.
+     * 
+     * @return La chambre si elle existe, null sinon.
+     */
     private Room findRoom(String room, Room[] rooms) {
         for (Room r : rooms) {
             if (r != null && r.getName().equals(room)) {
@@ -224,6 +289,13 @@ public class InputFileValidator {
         return null;
     }
 
+    /*
+     * Traite une ligne pour créer une chambre.
+     *
+     * @param infos Les informations sur la chambre.
+     * 
+     * @return true si la chambre est créée avec succès, false sinon.
+     */
     private boolean processRoom(String[] infos) {
 
         // Vérifier qu'on a que le nom de la chambre comme information
@@ -255,6 +327,13 @@ public class InputFileValidator {
         return true;
     }
 
+    /*
+     * Traite une ligne pour créer une relation.
+     *
+     * @param infos Les informations sur la relation.
+     * 
+     * @return true si la relation est créée avec succès, false sinon.
+     */
     private boolean processRelation(String[] infos) {
 
         // Vérifier qu'on a bien deux arguments pour la relation
@@ -295,6 +374,13 @@ public class InputFileValidator {
         return true;
     }
 
+    /*
+     * Traite une ligne pour créer les préférences d'une personne.
+     * 
+     * @param infos Les informations sur les préférences.
+     * 
+     * @return true si les préférences sont créées avec succès, false sinon.
+     */
     private boolean processPreferences(String[] infos) {
 
         Room[] roomArray = rooms.toArray(new Room[0]);
@@ -352,8 +438,11 @@ public class InputFileValidator {
         return true;
     }
 
-    // reste le problème 5
-
+    /*
+     * Vérifie la cohérence globale des données.
+     *
+     * @return true si les données sont cohérentes, false sinon.
+     */
     private boolean verifyGlobalConsistency() {
         Person personsArray[] = persons.toArray(new Person[0]);
         Room roomsArray[] = rooms.toArray(new Room[0]);
@@ -392,20 +481,38 @@ public class InputFileValidator {
         return true;
     }
 
+    /*
+     * @return Le tableau des personnes.
+     */
     public Person[] getPersons() {
         Person[] personArray = persons.toArray(new Person[0]);
         return personArray;
     }
 
+    /*
+     * @return Le tableau des chambres.
+     */
     public Room[] getRooms() {
         Room[] roomArray = rooms.toArray(new Room[0]);
         return roomArray;
     }
 
+    /*
+     * @return Le graphe des relations.
+     */
     public Graph getGraph() {
         return graph;
     }
 
+    /*
+     * Sauvegarde les affectations dans un fichier.
+     *
+     * @param persons Le tableau des personnes.
+     * 
+     * @param savePath Le chemin du fichier de sauvegarde.
+     * 
+     * @return true si la sauvegarde est effectuée avec succès, false sinon.
+     */
     public boolean saveAssignments(Person[] persons, String savePath) {
 
         File inputFile = new File(filePath);

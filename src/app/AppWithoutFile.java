@@ -1,9 +1,42 @@
+package app;
+
 import java.util.Scanner;
+
+import graph.Graph;
+import models.Person;
+import models.Room;
 
 public class AppWithoutFile {
 
     Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Lit un
+     * entier saisi par l'utilisateur.*
+     * Redemande une
+     * saisie tant
+     * que la
+     * valeur entrée n'est pas
+     * un entier valide.
+     * 
+     * @return l'entier saisi par l'utilisateur
+     */
+
+    private int readInt() {
+        while (true) {
+            String input = scanner.next();
+
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez entrer un nombre entier valide.");
+            }
+        }
+    }
+
+    /*
+     * Démarre le programme.
+     */
     public void start() {
         System.out.println("Entrez le nombre de personnes: ");
         int n = scanner.nextInt();
@@ -53,7 +86,7 @@ public class AppWithoutFile {
         while (choice != 3) {
             System.out.print(
                     "Choisissez l'action à effectuer: \n1.Echanger les chambres de deux personnes;\n2.Afficher le nombre de personnes jalouses;\n3.Fin;\n");
-            choice = scanner.nextInt();
+            choice = readInt();
 
             switch (choice) {
                 case 1:
@@ -77,6 +110,13 @@ public class AppWithoutFile {
         }
     }
 
+    /*
+     * Crée un tableau de personnes.
+     *
+     * @param n Le nombre de personnes à créer.
+     * 
+     * @return Le tableau de personnes créé.
+     */
     private Person[] createPerson(int n) {
         Person[] persons = new Person[n];
         for (int i = 0; i < n; i++) {
@@ -86,6 +126,13 @@ public class AppWithoutFile {
         return persons;
     }
 
+    /*
+     * Trouve une personne existante dans le tableau de personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @return La personne trouvée.
+     */
     private Person findExistingPerson(Person[] persons) {
         String person = scanner.next();
 
@@ -99,6 +146,15 @@ public class AppWithoutFile {
         return p;
     }
 
+    /*
+     * Trouve une personne dans le tableau de personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param person Le nom de la personne à trouver.
+     * 
+     * @return La personne trouvée, ou null si elle n'existe pas.
+     */
     private void addRelation(Person[] persons, Graph g) {
         // crée l'arête signifiant la relation "ne s'aime pas" entre deux personnes
         printPersons(persons);
@@ -116,6 +172,13 @@ public class AppWithoutFile {
 
     }
 
+    /*
+     * Crée un tableau de chambres.
+     *
+     * @param n Le nombre de chambres à créer.
+     * 
+     * @return Le tableau de chambres créé.
+     */
     private Room[] createRoom(int n) {
         Room[] rooms = new Room[n];
         for (int i = 0; i < n; i++) {
@@ -124,17 +187,31 @@ public class AppWithoutFile {
         return rooms;
     }
 
+    /*
+     * Trouve une chambre dans le tableau de chambres.
+     *
+     * @param rooms Le tableau de chambres.
+     * 
+     * @param roomName Le nom de la chambre à trouver.
+     * 
+     * @return La chambre trouvée, ou null si elle n'existe pas.
+     */
     private Room findRoom(Room[] rooms, String roomName) {
         for (Room room : rooms) {
-            if (room == null)
-                return null;
-            if (room.getName().equals(roomName)) {
+            if (room != null && room.getName().equals(roomName)) {
                 return room;
             }
         }
         return null;
     }
 
+    /*
+     * Définit les préférences d'une personne.
+     *
+     * @param person La personne pour laquelle définir les préférences.
+     * 
+     * @param rooms Le tableau de chambres disponibles.
+     */
     private void setPreferences(Person person, Room[] rooms) {
         System.out.print("Voici les chambres disponibles: ");
         for (Room room : rooms) {
@@ -169,6 +246,13 @@ public class AppWithoutFile {
         person.setPreferences(preferences);
     }
 
+    /*
+     * Définit les préférences d'une personne.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param rooms Le tableau de chambres disponibles.
+     */
     private void definePreferences(Person[] persons, Room[] rooms) {
         printPersons(persons);
 
@@ -202,6 +286,14 @@ public class AppWithoutFile {
 
     }
 
+    /*
+     * Vérifie que toutes les personnes ont des préférences définies.
+     *
+     * @param people Le tableau de personnes.
+     * 
+     * @return true si toutes les personnes ont des préférences définies, false
+     * sinon.
+     */
     private boolean areAllPreferencesDefined(Person[] people) {
         boolean valid = true;
         for (Person person : people) {
@@ -214,6 +306,11 @@ public class AppWithoutFile {
         return valid;
     }
 
+    /*
+     * Affiche la liste des personnes.
+     *
+     * @param persons Le tableau de personnes.
+     */
     private void printPersons(Person[] persons) {
         System.out.print("Voici la liste des personnes: ");
         for (Person person : persons) {
@@ -222,6 +319,15 @@ public class AppWithoutFile {
         System.out.println();
     }
 
+    /*
+     * Trouve une personne dans le tableau de personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param person Le nom de la personne à trouver.
+     * 
+     * @return La personne trouvée, ou null si elle n'existe pas.
+     */
     private Person findExistingPerson(Person[] persons, String person) {
 
         // vérifie si la personne existe dans le tableau persons
@@ -234,6 +340,15 @@ public class AppWithoutFile {
         return p;
     }
 
+    /*
+     * Trouve une personne dans le tableau de personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param person Le nom de la personne à trouver.
+     * 
+     * @return La personne trouvée, ou null si elle n'existe pas.
+     */
     private Person findPerson(Person[] persons, String person) {
         for (Person p : persons) {
             if (p.getName().equals(person)) {
@@ -243,6 +358,13 @@ public class AppWithoutFile {
         return null;
     }
 
+    /*
+     * Attribue les chambres aux personnes.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param rooms Le tableau de chambres.
+     */
     private void assignRooms(Person[] persons, Room[] rooms) {
         for (Room currentRoom : rooms) {
             currentRoom.setOccupied(false);
@@ -262,7 +384,9 @@ public class AppWithoutFile {
         }
     }
 
-    // Échange les chambres de deux personnes.
+    /*
+     * Échange les chambres de deux personnes.
+     */
     private void swapRooms(Person[] persons) {
         System.out.println("Entrez le nom de la première personne: ");
         String p1Name = scanner.next();
@@ -290,6 +414,15 @@ public class AppWithoutFile {
 
     }
 
+    /*
+     * Renvoie le rang de la chambre dans les préférences de la personne.
+     *
+     * @param person La personne.
+     * 
+     * @param room La chambre.
+     * 
+     * @return Le rang de la chambre dans les préférences de la personne.
+     */
     private int getPreferenceRank(Person person, Room room) {
         Room[] preferences = person.getPreferences();
 
@@ -302,8 +435,17 @@ public class AppWithoutFile {
         return preferences.length;
     }
 
-    // true si la personne i préfère la chambre d'au moins une personne qu'elle
-    // n'aime pas.
+    /*
+     * Vérifie si une personne est jalouse.
+     *
+     * @param i L'indice de la personne dans le tableau.
+     * 
+     * @param persons Le tableau de personnes.
+     * 
+     * @param g Le graphe des relations.
+     * 
+     * @return true si la personne est jalouse, false sinon.
+     */
     private boolean isJealous(int i, Person[] persons, Graph g) {
         if (persons[i].getAssignedRoom() == null) {
             return false;
@@ -325,7 +467,15 @@ public class AppWithoutFile {
         return false;
     }
 
-    // Compte les personnes jalouses, chacune une seule fois.
+    /*
+     * Compte les personnes jalouses, chacune une seule fois.
+     *
+     * @param persons Le tableau de personnes.
+     * 
+     * @param g Le graphe des relations.
+     * 
+     * @return Le nombre de personnes jalouses.
+     */
     private int countJealousPeople(Person[] persons, Graph g) {
         int count = 0;
         for (int i = 0; i < persons.length; i++) {
@@ -336,7 +486,11 @@ public class AppWithoutFile {
         return count;
     }
 
-    // Affiche les personnes et la chambre qui leur est assignée
+    /*
+     * Affiche les personnes et la chambre qui leur est assignée.
+     *
+     * @param persons Le tableau de personnes.
+     */
     private void printAssignments(Person[] persons) {
         System.out.println("\n--- Attribution des chambres ---");
 
