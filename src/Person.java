@@ -6,7 +6,6 @@ public class Person {
 
     public Person(String name) {
         this.name = name;
-        this.assignedRoom = new Room("defaultRoomName"); // initialiser la chambre par défaut à la chambre 1
         this.preferences = new Room[0]; // initialiser le tableau des préférences à une taille de 0
     }
 
@@ -22,7 +21,7 @@ public class Person {
         return assignedRoom;
     }
 
-    public void setRoom(Room room) {
+    public void setAssignedRoom(Room room) {
         this.assignedRoom = room;
     }
 

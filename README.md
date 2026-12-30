@@ -1,105 +1,67 @@
-# Gestion des personnes et des chambres
+# README – Projet d'attribution de chambres
 
-Ce programme Java en ligne de commande permet de créer une liste de personnes, de
-noter les relations entre elles, de saisir leurs préférences de chambres et de
-produire une attribution simple. Il permet ensuite d'échanger les chambres de
-deux personnes.
+## 1. Exécution du programme
 
-## Prérequis
+Pour exécuter le programme, il faut lancer la classe `Main`, qui contient la méthode `main()`.
 
-- Un **JDK** installé (le JDK fournit `java` et `javac`).
-- Un terminal ouvert à la racine du projet. Aucune bibliothèque externe ni outil
-  de construction n'est nécessaire.
+Cette classe permet de démarrer le programme, de récupérer le fichier d'entrée, de vérifier sa validité et de lancer l'algorithme d'attribution des chambres.
 
-Vérifiez que Java est accessible depuis le terminal :
+Le fichier d'entrée doit respecter le format demandé, avec les déclarations des personnes, des chambres, des relations et des préférences.
 
-```sh
-java -version
-javac -version
-```
+## 2. Algorithmes de résolution
 
-## Compilation et exécution
+Deux méthodes d'attribution des chambres ont été implémentées.
 
-Depuis la racine du projet, sous Linux ou macOS :
+### 2.1. Algorithme initial
 
-```sh
-mkdir -p bin
-javac -d bin src/*.java
-java -cp bin App
-```
+Le premier algorithme parcourt les personnes dans l'ordre du tableau et attribue à chacune sa chambre préférée parmi celles qui sont encore disponibles.
 
-Sous PowerShell :
+Il s'agit d'une méthode gloutonne : chaque personne reçoit la meilleure chambre disponible au moment où elle est traitée, sans tenir compte des conséquences de ce choix sur les attributions suivantes.
 
-```powershell
-New-Item -ItemType Directory -Force bin
-javac -d bin src/*.java
-java -cp bin App
-```
+Cette méthode est simple et rapide, mais elle ne garantit pas de minimiser le nombre de personnes jalouses.
 
-La compilation place les fichiers `.class` dans `bin/`. Il faut recompiler après
-une modification des fichiers `.java`. Pour arrêter le programme à tout moment,
-utilisez `Ctrl+C` dans le terminal.
+### 2.2. Algorithme amélioré : Backtracking
 
-### Lancer depuis Visual Studio Code
+Une deuxième méthode a été implémentée afin de rechercher une attribution qui minimise le nombre de personnes jalouses.
 
-Ouvrez le dossier du projet dans VS Code, attendez que l'extension Java détecte
-le projet, puis lancez `App.java` avec **Run Java** (ou le bouton **Run** au-dessus
-de la méthode `main`). La configuration du projet indique que les sources sont
-dans `src/`, que les fichiers compilés vont dans `bin/` et que les éventuels JAR
-de dépendances peuvent être placés dans `lib/`.
+Elle repose sur le principe du backtracking (retour sur trace). Contrairement à l'algorithme initial, elle ne prend pas une décision définitive pour chaque personne au fur et à mesure. Elle explore les différentes possibilités d'attribution.
 
-## Utilisation
+Pour cela, l'algorithme :
 
-Le programme demande d'abord le nombre `n` de personnes, qui doit être compris entre
-**1 et 26**. Elles sont nommées automatiquement de `A` à `Z` et les chambres
-numérotée de `1` à `n` sont créées.
+- Essaie d'attribuer une chambre disponible à la première personne.
+- Passe à la personne suivante et essaie à son tour les chambres encore disponibles.
+- Continue jusqu'à ce que toutes les personnes aient reçu une chambre.
+- Calcule alors le nombre de personnes jalouses pour cette attribution.
+- Conserve l'attribution si elle donne un nombre de personnes jalouses inférieur à celui de la meilleure solution trouvée jusque-là.
+- Revient en arrière pour essayer les autres possibilités.
 
-Un premier menu permet de :
+Une fois toutes les possibilités explorées, l'algorithme applique l'attribution qui donne le plus petit nombre de personnes jalouses.
 
-1. **Ajouter une relation** entre deux personnes. La relation représente le fait
-   qu'elles ne s'apprécient pas. Les relations sont enregistrées dans le graphe
-   et affichées sous forme de liste d'adjacence avant l'attribution.
-2. **Définir les préférences** d'une personne. Il faut saisir les numéros de
-   toutes les chambres, dans l'ordre souhaité, sans répétition. Une préférence
-   déjà définie peut être conservée ou remplacée.
-3. **Terminer la saisie**. Le programme ne passe à l'attribution que lorsque
-   chaque personne possède des préférences ; sinon, il indique celles qui en
-   manquent et redemande une action.
+Cette approche est donc différente du fait d'exécuter plusieurs fois l'algorithme initial : elle construit et évalue directement plusieurs combinaisons d'affectations, sans se limiter aux résultats de la méthode gloutonne.
 
-L'attribution parcourt les personnes dans l'ordre alphabétique. Pour chacune,
-elle lui donne la première chambre de sa liste de préférence qui n'est pas encore occupée.
-Les attributions sont ensuite affichées.
+Elle permet de trouver une solution optimale parmi les attributions possibles, mais son temps d'exécution augmente rapidement avec le nombre de personnes. En effet, lorsque le nombre de personnes et de chambres est égal à n, le nombre d'attributions possibles est de n!.
 
-Le second menu permet d'échanger les chambres de deux personnes différentes, de compter les
-personnes jalouses, ou de quitter le programme.
+## 3. Fonctionnalités implémentées
 
-### Exemple de saisie
+Les fonctionnalités suivantes ont été réalisées :
 
-Pour deux personnes, on peut saisir les préférences de `A` comme `1 2` et celles
-de `B` comme `2 1`. Les menus et les invites s'affichent
-entre les saisies : suivez leurs numéros pour passer d'une étape à l'autre.
+- Lecture du fichier d'entrée.
+- Vérification de la syntaxe des déclarations et de la présence du point final.
+- Vérification de l'ordre des différentes déclarations.
+- Vérification de la validité des noms et de l'absence de doublons.
+- Vérification de l'existence des personnes et des chambres utilisées dans les relations et les préférences.
+- Construction des objets `Person` et `Room`.
+- Représentation des relations entre les personnes à l'aide d'un graphe.
+- Enregistrement des préférences de chaque personne.
+- Attribution des chambres avec l'algorithme glouton initial.
+- Attribution des chambres avec l'algorithme amélioré par backtracking.
+- Détection des personnes jalouses et calcul de leur nombre.
+- Sauvegarde des résultats dans un fichier distinct, en conservant le contenu du fichier d'entrée et en ajoutant les affectations sous la forme `affectation(personne,chambre).`.
 
-## Organisation du code
+## 4. Fonctionnalités manquantes ou limitations
 
-Les sources Java actives sont dans `src/` :
+L'algorithme par backtracking explore toutes les attributions possibles. Son principal inconvénient est donc son temps d'exécution, qui devient important lorsque le nombre de personnes augmente.
 
-- [`App.java`](src/App.java) contient le point d'entrée (`main`), les menus, la
-  saisie, la validation des préférences, l'attribution et l'affichage.
-- [`Person.java`](src/Person.java) représente une personne, son nom, sa chambre
-  attribuée et son tableau de préférences.
-- [`Room.java`](src/Room.java) représente une chambre avec son numéro et son état
-  d'occupation.
-- [`Graph.java`](src/Graph.java) représente les relations entre personnes par
-  une matrice d'adjacence. Une relation est non orientée : elle apparaît des deux
-  côtés de la matrice.
+Par ailleurs, l'algorithme recherche une attribution qui minimise le nombre de personnes jalouses, mais ne cherche pas à départager les solutions ayant le même nombre de personnes jalouses selon d'autres critères, comme la satisfaction globale des préférences.
 
-Les dossiers de projet sont configurés dans [`.vscode/settings.json`](.vscode/settings.json) :
-`src/` pour les sources, `bin/` pour la sortie compilée.
-
-## Fonctionnement et limites actuelles
-
-- L'attribution est une stratégie gloutonne, effectuée dans l'ordre `A`, `B`, etc.
-  Elle respecte les préférences et évite d'attribuer deux fois une chambre, mais
-  ne cherche pas la meilleure solution globale.
-- Les relations enregistrées sont affichées, mais elles ne sont pas prises en
-  compte dans le calcul de l'attribution.
+Aucune autre fonctionnalité manquante ou aucun autre problème particulier n'a été identifié dans les fonctionnalités implémentées.

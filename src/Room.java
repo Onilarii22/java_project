@@ -1,23 +1,23 @@
 public class Room {
 
-    private String roomName;
-    private boolean state;
+    private String name;
+    private boolean occupied;
 
-    public Room(String roomName) {
-        this.roomName = roomName;
-        this.state = false;
+    public Room(String name) {
+        this.name = name;
+        this.occupied = false;
     }
 
     public String getName() {
-        return roomName;
+        return name;
     }
 
     public boolean isOccupied() {
-        return state;
+        return occupied;
     }
 
-    public void setOccupied(boolean state) {
-        this.state = state;
+    public void setOccupied(boolean occupied) {
+        this.occupied = occupied;
     }
 
 }
